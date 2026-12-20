@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAHIM MOTION AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090910;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:20px}
+.logo{font-size:27px;font-weight:bold;color:#a78bfa}
+.card{background:#191927;border:1px solid #34344b;border-radius:16px;padding:18px;margin:15px 0}
+label{display:block;margin:16px 0 8px}
+input,select,textarea{width:100%;padding:13px;background:#252538;color:white;border:1px solid #555;border-radius:9px}
+button{width:100%;padding:15px;background:#853cf0;color:white;border:0;border-radius:10px;font-weight:bold;margin-top:15px}
+#preview{width:100%;max-height:300px;object-fit:contain;margin-top:10px}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ RAHIM MOTION AI</div>
+<p>AI Fashion Video Studio</p>
+</header>
+<div class="card">
+<h2>🎬 Buat Video Affiliate</h2>
+<small>Studio kreatif video fashion.</small>
+<label>Upload foto model / produk</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" hidden>
+<label>Gerakan model</label>
+<select id="motion">
+<option>Fashion Model Walk</option>
+<option>Showcase Outfit</option>
+<option>Pose Elegan</option>
+<option>360 Degree Turn</option>
+<option>Product Close Up</option>
+<option>Natural TikTok Style</option>
+</select>
+<label>Gaya video</label>
+<select id="style">
+<option>TikTok Affiliate</option>
+<option>Luxury Fashion</option>
+<option>Streetwear</option>
+<option>Studio Fashion</option>
+</select>
+<label>Deskripsi gerakan</label>
+<textarea id="prompt" rows="4" placeholder="Model berjalan sambil memperlihatkan pakaian..."></textarea>
+<label>Durasi video</label>
+<select id="duration">
+<option>5 detik</option>
+<option>10 detik</option>
+<option>15 detik</option>
+</select>
+<button onclick="generate()">BUAT KONSEP VIDEO ✨</button>
+<p id="result"></p>
+</div>
+<script>
+document.getElementById('photo').onchange=function(){
+const f=this.files[0];
+if(f){
+const img=document.getElementById('preview');
+img.src=URL.createObjectURL(f);
+img.hidden=false;
+}
+};
+function generate(){
+if(!document.getElementById('photo').files.length){
+alert('Upload foto terlebih dahulu!');
+return;
+}
+document.getElementById('result').innerText=
+'Konsep video siap! Gerakan: '+
+document.getElementById('motion').value+
+' | Gaya: '+document.getElementById('style').value+
+' | Durasi: '+document.getElementById('duration').value+
+'. Mesin AI video belum terhubung.';
+}
+</script>
+</body>
+</html>
