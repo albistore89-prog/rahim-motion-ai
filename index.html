@@ -2,80 +2,97 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RAHIM MOTION AI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090910;color:white;font-family:Arial,sans-serif;padding:20px}
-header{text-align:center;padding:20px}
-.logo{font-size:27px;font-weight:bold;color:#a78bfa}
-.card{background:#191927;border:1px solid #34344b;border-radius:16px;padding:18px;margin:15px 0}
-label{display:block;margin:16px 0 8px}
-input,select,textarea{width:100%;padding:13px;background:#252538;color:white;border:1px solid #555;border-radius:9px}
-button{width:100%;padding:15px;background:#853cf0;color:white;border:0;border-radius:10px;font-weight:bold;margin-top:15px}
-#preview{width:100%;max-height:300px;object-fit:contain;margin-top:10px}
-small{color:#aaa}
+body{margin:0;padding:18px;background:#090910;color:#f7f5ff;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px 8px}
+.logo{font-size:27px;font-weight:800;color:#b99aff}
+.sub,.hint{color:#aaaabc;font-size:13px;line-height:1.5}
+.card{background:#191927;border:1px solid #34344b;border-radius:16px;padding:17px;margin:14px 0}
+h2{font-size:20px;margin:4px 0 8px}
+label{display:block;margin:17px 0 8px;font-weight:600}
+input,select,textarea{width:100%;padding:13px;background:#252538;color:white;border:1px solid #55556d;border-radius:10px;font-size:15px}
+input[type=file]{padding:10px}
+.preview{display:block;width:100%;max-height:300px;object-fit:contain;margin-top:12px;border-radius:10px;background:#10101a}
+button{width:100%;padding:15px;background:linear-gradient(90deg,#7136d8,#a34de8);color:white;border:0;border-radius:11px;font-size:16px;font-weight:700;margin-top:17px}
+#result{white-space:pre-wrap;line-height:1.5;font-size:14px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">✦ RAHIM MOTION AI</div>
-<p>AI Fashion Video Studio</p>
+ <div class="logo">✦ RAHIM MOTION AI</div>
+ <p class="sub">AI Fashion Motion Transfer Studio</p>
 </header>
 <div class="card">
-<h2>🎬 Buat Video Affiliate</h2>
-<small>Studio kreatif video fashion.</small>
-<label>Upload foto model / produk</label>
-<input type="file" id="photo" accept="image/*">
-<img id="preview" hidden>
-<label>Gerakan model</label>
-<select id="motion">
-<option>Fashion Model Walk</option>
-<option>Showcase Outfit</option>
-<option>Pose Elegan</option>
-<option>360 Degree Turn</option>
-<option>Product Close Up</option>
-<option>Natural TikTok Style</option>
-</select>
-<label>Gaya video</label>
-<select id="style">
-<option>TikTok Affiliate</option>
-<option>Luxury Fashion</option>
-<option>Streetwear</option>
-<option>Studio Fashion</option>
-</select>
-<label>Deskripsi gerakan</label>
-<textarea id="prompt" rows="4" placeholder="Model berjalan sambil memperlihatkan pakaian..."></textarea>
-<label>Durasi video</label>
-<select id="duration">
-<option>5 detik</option>
-<option>10 detik</option>
-<option>15 detik</option>
-</select>
-<button onclick="generate()">BUAT KONSEP VIDEO ✨</button>
-<p id="result"></p>
+ <h2>🎬 Buat Video dari Referensi Gerakan</h2>
+ <p class="hint">Masukkan foto model/produk dan video referensi gerakan yang kamu punya izin untuk gunakan.</p>
+
+ <label for="photo">1. Foto model / produk</label>
+ <input type="file" id="photo" accept="image/*">
+ <img id="imagePreview" class="preview hidden" alt="Pratinjau foto model">
+
+ <label for="reference">2. Video referensi gerakan</label>
+ <input type="file" id="reference" accept="video/*">
+ <video id="videoPreview" class="preview hidden" controls playsinline></video>
+ <p class="hint">Gunakan video yang kamu miliki atau sudah mendapat izin dari pemiliknya.</p>
+
+ <label for="style">3. Gaya video</label>
+ <select id="style">
+  <option>TikTok Affiliate</option>
+  <option>Luxury Fashion</option>
+  <option>Streetwear</option>
+  <option>Studio Fashion</option>
+ </select>
+
+ <label for="prompt">4. Instruksi tambahan (opsional)</label>
+ <textarea id="prompt" rows="4" placeholder="Contoh: pertahankan wajah dan detail pakaian, ikuti gerakan dari video referensi secara natural."></textarea>
+
+ <label for="duration">5. Durasi hasil</label>
+ <select id="duration">
+  <option>5 detik</option>
+  <option>10 detik</option>
+  <option>15 detik</option>
+ </select>
+
+ <button id="generate" type="button">GENERATE MOTION VIDEO ✨</button>
+ <p id="result" class="hint"></p>
+</div>
+<div class="card">
+ <h2>Status mesin AI</h2>
+ <p class="hint">Antarmuka upload dan pratinjau sudah tersedia. Mesin AI Motion Transfer belum tersambung. Tombol Generate belum membuat video sampai API mesin AI dikonfigurasi.</p>
 </div>
 <script>
-document.getElementById('photo').onchange=function(){
-const f=this.files[0];
-if(f){
-const img=document.getElementById('preview');
-img.src=URL.createObjectURL(f);
-img.hidden=false;
-}
-};
-function generate(){
-if(!document.getElementById('photo').files.length){
-alert('Upload foto terlebih dahulu!');
-return;
-}
-document.getElementById('result').innerText=
-'Konsep video siap! Gerakan: '+
-document.getElementById('motion').value+
-' | Gaya: '+document.getElementById('style').value+
-' | Durasi: '+document.getElementById('duration').value+
-'. Mesin AI video belum terhubung.';
-}
+const photo=document.getElementById('photo');
+const reference=document.getElementById('reference');
+const imagePreview=document.getElementById('imagePreview');
+const videoPreview=document.getElementById('videoPreview');
+let imageUrl=null, videoUrl=null;
+
+photo.addEventListener('change',()=>{
+ if(imageUrl) URL.revokeObjectURL(imageUrl);
+ const file=photo.files && photo.files[0];
+ if(!file){imagePreview.classList.add('hidden');return;}
+ imageUrl=URL.createObjectURL(file);
+ imagePreview.src=imageUrl;
+ imagePreview.classList.remove('hidden');
+});
+reference.addEventListener('change',()=>{
+ if(videoUrl) URL.revokeObjectURL(videoUrl);
+ const file=reference.files && reference.files[0];
+ if(!file){videoPreview.classList.add('hidden');return;}
+ videoUrl=URL.createObjectURL(file);
+ videoPreview.src=videoUrl;
+ videoPreview.classList.remove('hidden');
+});
+document.getElementById('generate').addEventListener('click',()=>{
+ const result=document.getElementById('result');
+ if(!photo.files.length){result.textContent='Silakan pilih foto model terlebih dahulu.';return;}
+ if(!reference.files.length){result.textContent='Silakan pilih video referensi gerakan terlebih dahulu.';return;}
+ result.textContent='Foto dan video referensi sudah dipilih. Mesin AI Motion Transfer belum tersambung, jadi video belum dapat dibuat. Langkah berikutnya adalah menghubungkan API mesin AI.';
+});
 </script>
 </body>
 </html>
